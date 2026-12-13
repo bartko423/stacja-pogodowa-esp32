@@ -1,5 +1,20 @@
 # Stacja pogodowa — uruchomienie w VS Code
 
+## Wykorzystane podzespoły
+
+| **ESP32 DevKit C V4** | Główny sterownik systemu. Odczytuje dane z czujników, zarządza połączeniem Wi-Fi, serwerem WWW i wyświetlaczem oraz udostępnia dane przez API `/api`. |
+| **DHT22** | Mierzy temperaturę otoczenia i wilgotność względną. Dane są odczytywane co 3 sekundy na pinie GPIO 15. |
+| **BMP180** | Mierzy temperaturę, ciśnienie atmosferyczne i szacuje wysokość względem ustalonego ciśnienia na poziomie morza (101325 Pa). Współpracuje z ESP32 przez magistralę I2C. |
+| **OLED SSD1306 128×64** | Wyświetla bieżącą temperaturę i wilgotność z DHT22 oraz temperaturę i ciśnienie z BMP180. Komunikacja odbywa się przez I2C pod adresem `0x3C`. |
+| **Płytka stykowa mini** | Łączy moduły BMP180 i OLED z ESP32 oraz rozpina wspólną magistralę I2C i zasilanie. |
+
+### Magistrala I2C i połączenia
+
+- **SDA:** GPIO 21 — wspólna linia danych dla BMP180 i OLED.
+- **SCL:** GPIO 22 — wspólna linia taktowania dla BMP180 i OLED.
+- **DHT22:** sygnał na GPIO 15.
+- **Zasilanie:** czujniki i wyświetlacz są zasilane z napięcia 3V3 ESP32, a wspólny punkt masy to GND.
+
 ## 1. Zainstaluj narzędzia
 
 1. Zainstaluj [Visual Studio Code](https://code.visualstudio.com/).
